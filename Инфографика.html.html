@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>Инфографика: Технология профессионального мастерства и карьеры</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: linear-gradient(145deg, #f0f7ff 0%, #e9eef5 100%);
+            font-family: 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 2rem 1rem;
+        }
+
+        .infographic {
+            max-width: 1200px;
+            width: 100%;
+            background: white;
+            border-radius: 2rem;
+            box-shadow: 0 25px 45px -12px rgba(0, 0, 0, 0.25);
+            padding: 2rem 1.5rem 2.5rem 1.5rem;
+            transition: all 0.2s ease;
+        }
+
+        h1 {
+            text-align: center;
+            font-size: 1.9rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, #1E3C72, #2A5298);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            letter-spacing: -0.3px;
+            margin-bottom: 0.5rem;
+        }
+
+        .sub {
+            text-align: center;
+            color: #4a627a;
+            border-bottom: 2px solid #cbdde6;
+            display: inline-block;
+            width: auto;
+            margin: 0 auto 1.5rem auto;
+            padding-bottom: 0.5rem;
+            font-weight: 500;
+        }
+
+        .sub-container {
+            text-align: center;
+        }
+
+        /* вертикальная дорожка (лестница) */
+        .career-path {
+            display: flex;
+            flex-direction: column;
+            position: relative;
+            margin: 2rem 0 2.5rem 0;
+        }
+
+        .step {
+            display: flex;
+            align-items: flex-start;
+            gap: 1.5rem;
+            margin-bottom: 1.2rem;
+            position: relative;
+        }
+
+        /* линия-соединитель между ступенями */
+        .step:not(:last-child)::after {
+            content: '';
+            position: absolute;
+            left: 2.2rem;
+            top: 5rem;
+            width: 3px;
+            height: 2rem;
+            background: linear-gradient(to bottom, #2a7faa, #5dade2);
+            border-radius: 3px;
+        }
+
+        .step-icon {
+            background: white;
+            width: 4rem;
+            height: 4rem;
+            border-radius: 3rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            box-shadow: 0 8px 18px rgba(0, 0, 0, 0.08);
+            border: 2px solid #cbdde6;
+            flex-shrink: 0;
+            background: #fefefe;
+            z-index: 2;
+        }
+
+        /* разные цвета для иконок */
+        .step:nth-child(1) .step-icon { background: #FFE8D9; border-color: #FFB347; }
+        .step:nth-child(2) .step-icon { background: #E3F2FD; border-color: #1E88E5; }
+        .step:nth-child(3) .step-icon { background: #E8F5E9; border-color: #43A047; }
+        .step:nth-child(4) .step-icon { background: #F3E5F5; border-color: #8E24AA; }
+
+        .step-content {
+            flex: 1;
+            background: #fafcff;
+            border-radius: 1.5rem;
+            padding: 1rem 1.5rem;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.03);
+            border: 1px solid #e2edf7;
+            transition: transform 0.2s;
+        }
+        .step-content:hover {
+            transform: translateX(6px);
+            background: white;
+            border-color: #bdd4e8;
+        }
+
+        .step-title {
+            font-size: 1.5rem;
+            font-weight: 700;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: baseline;
+            margin-bottom: 0.5rem;
+        }
+        .step-name {
+            background: linear-gradient(120deg, #1e3c72, #2b4c8a);
+            background-clip: text;
+            -webkit-background-clip: text;
+            color: transparent;
+        }
+        .step-age {
+            font-size: 0.8rem;
+            background: #eef2f8;
+            padding: 0.2rem 0.8rem;
+            border-radius: 30px;
+            color: #2c5a7a;
+            font-weight: 500;
+        }
+
+        .step-desc {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+            margin-top: 0.5rem;
+        }
+        .desc-item {
+            background: #eef3fc;
+            padding: 0.2rem 0.8rem;
+            border-radius: 30px;
+            font-size: 0.85rem;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            color: #1a4c6e;
+        }
+
+        /* инструменты и ошибки */
+        .tools-section, .mistakes-section {
+            background: #F4F9FE;
+            border-radius: 1.5rem;
+            padding: 1.2rem 1.8rem;
+            margin: 1.5rem 0 1rem 0;
+            border-left: 6px solid;
+        }
+
+        .tools-section {
+            border-left-color: #2A9D8F;
+        }
+        .mistakes-section {
+            border-left-color: #E76F51;
+        }
+
+        .section-title {
+            font-weight: 800;
+            font-size: 1.3rem;
+            margin-bottom: 0.8rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .tools-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1.2rem;
+            justify-content: space-between;
+            margin-top: 0.5rem;
+        }
+        .tool-card {
+            flex: 1;
+            min-width: 160px;
+            background: white;
+            border-radius: 1.2rem;
+            padding: 0.8rem 1rem;
+            text-align: center;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.02);
+            border: 1px solid #dee9f2;
+        }
+        .tool-emoji {
+            font-size: 2.2rem;
+            display: block;
+        }
+
+        .mistakes-list {
+            list-style: none;
+            padding-left: 0;
+        }
+        .mistakes-list li {
+            margin-bottom: 0.5rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 0.95rem;
+        }
+
+        hr {
+            margin: 1rem 0;
+            border: 0;
+            height: 1px;
+            background: linear-gradient(to right, #c0d4e8, transparent);
+        }
+
+        footer {
+            text-align: center;
+            font-size: 0.75rem;
+            color: #6c8dae;
+            margin-top: 1.8rem;
+        }
+
+        @media (max-width: 680px) {
+            .step {
+                flex-direction: column;
+                align-items: center;
+                text-align: center;
+            }
+            .step:not(:last-child)::after {
+                left: 50%;
+                top: 4.5rem;
+                width: 2px;
+                height: 2rem;
+                transform: translateX(-50%);
+            }
+            .step-content {
+                width: 100%;
+            }
+            .step-title {
+                justify-content: center;
+                gap: 0.5rem;
+            }
+            .step-desc {
+                justify-content: center;
+            }
+            .tools-grid {
+                flex-direction: column;
+            }
+            .infographic {
+                padding: 1.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+<div class="infographic">
+    <h1>📈 Технология профессионального мастерства<br>и построения карьеры</h1>
+    <div class="sub-container">
+        <div class="sub">От новичка до эксперта: 4 ступени роста</div>
+    </div>
+
+    <!-- Лестница карьеры -->
+    <div class="career-path">
+        <!-- Ступень 1: База -->
+        <div class="step">
+            <div class="step-icon">🎒</div>
+            <div class="step-content">
+                <div class="step-title">
+                    <span class="step-name">СТУПЕНЬ 1 · БАЗА</span>
+                    <span class="step-age">15–18 лет</span>
+                </div>
+                <div class="step-desc">
+                    <span class="desc-item">📋 Профориентационные тесты</span>
+                    <span class="desc-item">🧪 Кружки / онлайн-курсы</span>
+                    <span class="desc-item">🔍 Пробы в разных сферах</span>
+                    <span class="desc-item">📘 Знакомство с рынком труда</span>
+                </div>
+                <div style="font-size: 0.8rem; margin-top: 8px; color: #3e6a8a;">⭐ Результат: понимание своих интересов и сильных сторон</div>
+            </div>
+        </div>
+
+        <!-- Ступень 2: Обучение + практика -->
+        <div class="step">
+            <div class="step-icon">🎓</div>
+            <div class="step-content">
+                <div class="step-title">
+                    <span class="step-name">СТУПЕНЬ 2 · ОБУЧЕНИЕ + ПРАКТИКА</span>
+                    <span class="step-age">18–22 года</span>
+                </div>
+                <div class="step-desc">
+                    <span class="desc-item">📚 Колледж / вуз / курсы</span>
+                    <span class="desc-item">💼 Стажировки и подработки</span>
+                    <span class="desc-item">📁 Сбор портфолио</span>
+                    <span class="desc-item">🤝 Первые профессиональные контакты</span>
+                </div>
+                <div style="font-size: 0.8rem; margin-top: 8px; color: #3e6a8a;">⭐ Результат: диплом, первые строчки в резюме, кейсы</div>
+            </div>
+        </div>
+
+        <!-- Ступень 3: Развитие -->
+        <div class="step">
+            <div class="step-icon">🚀</div>
+            <div class="step-content">
+                <div class="step-title">
+                    <span class="step-name">СТУПЕНЬ 3 · РАЗВИТИЕ</span>
+                    <span class="step-age">22–28 лет</span>
+                </div>
+                <div class="step-desc">
+                    <span class="desc-item">📈 Освоение смежных навыков</span>
+                    <span class="desc-item">🌐 Профессиональные сообщества</span>
+                    <span class="desc-item">🏆 Сложные проекты</span>
+                    <span class="desc-item">📖 Повышение квалификации</span>
+                </div>
+                <div style="font-size: 0.8rem; margin-top: 8px; color: #3e6a8a;">⭐ Результат: повышение, экспертность, рост дохода</div>
+            </div>
+        </div>
+
+        <!-- Ступень 4: Мастерство -->
+        <div class="step">
+            <div class="step-icon">🏆</div>
+            <div class="step-content">
+                <div class="step-title">
+                    <span class="step-name">СТУПЕНЬ 4 · МАСТЕРСТВО</span>
+                    <span class="step-age">28+ лет</span>
+                </div>
+                <div class="step-desc">
+                    <span class="desc-item">🧑‍🏫 Наставничество / менторство</span>
+                    <span class="desc-item">👥 Управление командой</span>
+                    <span class="desc-item">🎤 Публичные выступления, статьи</span>
+                    <span class="desc-item">💡 Создание продуктов / бизнеса</span>
+                </div>
+                <div style="font-size: 0.8rem; margin-top: 8px; color: #3e6a8a;">⭐ Результат: уважение, финансовая свобода, наследие</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Блок: 3 инструмента -->
+    <div class="tools-section">
+        <div class="section-title">
+            🧰 Три главных инструмента на любой ступени
+        </div>
+        <div class="tools-grid">
+            <div class="tool-card"><span class="tool-emoji">📁</span><strong>Портфолио</strong><br>Доказывает навыки лучше любого диплома</div>
+            <div class="tool-card"><span class="tool-emoji">🤝</span><strong>Нетворкинг</strong><br>Даёт до 50% карьерных возможностей</div>
+            <div class="tool-card"><span class="tool-emoji">📚</span><strong>Самообразование</strong><br>1 час в день = 365 часов роста в год</div>
+        </div>
+    </div>
+
+    <!-- Блок: типичные ошибки -->
+    <div class="mistakes-section">
+        <div class="section-title">
+            ⚠️ Типичные ошибки
+        </div>
+        <ul class="mistakes-list">
+            <li>⏳ <strong>Ждать, пока «позовут»</strong> — нужна инициатива и самопрезентация</li>
+            <li>🔄 <strong>Менять профессию каждый год</strong> без глубины — не формируется экспертиза</li>
+            <li>💬 <strong>Забывать про soft skills</strong> — коммуникация, ответственность, работа в команде решают всё</li>
+            <li>📉 <strong>Игнорировать финансовую грамотность</strong> — не умея управлять деньгами, сложно строить карьеру</li>
+        </ul>
+    </div>
+
+    <hr>
+    <footer>
+        💡 Карьерная лестница — не жёсткий график, а ориентир. Главное — осознанное движение и постоянное развитие.
+    </footer>
+</div>
+</body>
+</html>
